@@ -45,14 +45,14 @@ Remember that every idea will also include the existing User schema.
 
 Come up with three potential project ideas:
 
-- Idea 1:
-- Idea 2:
-- Idea 3:
+- Idea 1: Car maintenance & tracking app
+- Idea 2: Fitness Tracker
+- Idea 3: Study Planner
 
 ## 2. Choose a Project
 
 **What is your application about?**
-
+You can track your car in service center 
 
 **Who would use your application?**
 
