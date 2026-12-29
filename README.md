@@ -52,20 +52,17 @@ Come up with three potential project ideas:
 ## 2. Choose a Project
 
 **What is your application about?**
-You can track your car in service center 
-
+Carsat is a personal garage platform where drivers can add their vehicles and track maintenance, repairs, mileage, and service history in one place.
 **Who would use your application?**
-
+Daily drivers, car owners with multiple vehicles, and car enthusiasts who want to keep organized service records.
 
 **What problem does your application solve, or what does it help users accomplish?**
-
+Most people lose paper receipts and forget when their last oil change, tire rotation, or inspection happened. Carsat gives users a single digital logbook for every car they own.
 
 **What are three things users should be able to do in your application?**
-
--
--
--
-
+- Add, edit, and manage their own cars (make, model, year, license plate, mileage, image).
+- Log maintenance and service records for each car (title, category, date, mileage at service, cost, notes, completed status).
+- View a single car's full details and complete service history.
 ## 3. Brainstorm Your Data
 
 Think about what your application needs to remember, even after a user closes their browser or signs out.
@@ -121,21 +118,26 @@ For example:
 
 Your fields:
 
--
--
--
--
--
+- make — String
+- model — String
+- year — Number
+- licensePlate — String
+- mileage — Number
+- image — String
+- owner — ObjectId (reference to `User`)
+- serviceLogs — Array of embedded `ServiceLog` documents
 
 ### Your Second Additional Schema
 
 **What details do you need to store?**
 
--
--
--
--
--
+- title — String
+- category — String (enum: `Oil Change`, `Tires`, `Brakes`, `Battery`, `Inspection`, `Repair`, `Other`)
+- date — Date
+- mileageAtService — Number
+- cost — Number
+- notes — String
+- isCompleted — Boolean
 
 ## 4. Think About Your User Schema 
 
@@ -157,7 +159,7 @@ Keep the existing username and password fields, but feel free to add more!
 
 **What additional information, if any, would you like to store about your users? (Put NONE if you don't want to change the User schema at all)**
 
--
+- NONE
 
 ### User Roles (Optional)
 
@@ -180,9 +182,11 @@ You are not required to implement multiple roles. Many applications work perfect
 
 **Would your application benefit from different user roles?**
 
+Not necessarily. Every user manages their own private garage of cars and service logs using ownership checks (`owner`).
 
 **If yes, what would those roles be, and what could each role do?**
 
+In the future, a `mechanic` role could let workshops add verified service records to a customer's vehicle.
 
 ## 5. Think About Relationships
 
@@ -196,11 +200,13 @@ Your application must also have at least one relationship between an additional 
 
 **Which of your schemas will be related to the User schema?**
 
+`Car` (and `ServiceLog` is embedded inside `Car`).
 
 **Describe the relationship in a sentence.**
 
 For example: Each maintenance request belongs to the user who submitted it.
 
+A user can own zero or many cars, and each car belongs to one user (`owner`); a car can also contain zero or many embedded service logs.
 
 ## 6. Think About Functionality and Permissions
 
@@ -213,10 +219,11 @@ Your application must have full CRUD functionality for at least one of your addi
 
 **Which model will have full CRUD functionality?**
 
+`Car`
 
 **What actions should require a user to be signed in?**
 
-
+Protected with `isSignedIn`: viewing the garage, opening a car's details and service history, creating/editing/deleting a car, and adding/reading service logs. Visitors who aren't signed in can only view the landing page with Sign In / Sign Up links.
 
 ## 7. Choose a Visual Theme
 
@@ -235,12 +242,15 @@ For example:
 
 **Which style would suit your application?**
 
+Clean, modern, and dashboard-like so mileage, dates, and costs are easy to scan.
 
 **What colors would you like to use?**
 
+Slate gray/charcoal for navigation and text, crisp white/light gray for cards and backgrounds, and electric blue or racing red for primary buttons and badges.
 
 **Are there any websites or applications that inspire you?**
 
+CARFAX Car Care, Drivvo, and modern automotive dashboards.
 
 You do not need to create a wireframe or choose exact colors yet.
 
@@ -268,11 +278,12 @@ You don't need to know how these services work yet. Keep in mind that some publi
 
 **Are there any additional features or APIs you would be interested in exploring?**
 
--
--
+- Filtering service logs by category
+- Image upload for cars and receipts, or a VIN decoder API (like NHTSA)
 
 **How would these features benefit your application's users?**
 
+They speed up adding vehicles, make finding past repairs easier, and simplify tracking total maintenance spending.
 
 ## 9. Start Thinking About User Stories
 
@@ -292,6 +303,6 @@ Write three possible user stories for your application.
 
 If you are considering multiple user roles, remember to think about each type of user.
 
-1.
-2.
-3.
+1. As a user, I want to add a new car to my garage so that I can track its details and mileage.
+2. As a user, I want to view all my saved cars and their details so that I can easily check on my vehicles.
+3. As a user, I want to open one car so that I can see its full details and service history.
